@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026 — Design Concepts</title>
+
+<!-- Concept 1: Editorial -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Courier+Prime:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Bangers&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   RESET & GLOBAL
+   ═══════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { text-decoration: none; color: inherit; }
+
+.design-page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+.design-page.active { display: block; }
+
+/* stagger animation utility */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════
+   CONCEPT 1 — MATCHDAY EDITORIAL
+   ═══════════════════════════════════════ */
+#editorial {
+  --ed-bg: #FAF7F2;
+  --ed-ink: #1A1A1A;
+  --ed-red: #E63B2E;
+  --ed-navy: #0A1628;
+  --ed-gold: #C9A94E;
+  --ed-stone: #B8AFA6;
+  --ed-cream: #F0EBE3;
+  background: var(--ed-bg);
+  color: var(--ed-ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.ed-dateline {
+  width: 100%;
+  background: var(--ed-navy);
+  color: var(--ed-stone);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  overflow: hidden;
+  position: relative;
+}
+.ed-dateline-inner {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: tickerScroll 30s linear infinite;
+  width: max-content;
+}
+.ed-dateline-inner span { display: inline-flex; align-items: center; gap: 8px; }
+.ed-dateline-inner .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ed-red); display: inline-block; }
+
+.ed-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--ed-stone);
+}
+.ed-masthead {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ed-nav-links {
+  display: flex;
+  gap: 28px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-stone);
+}
+.ed-nav-links a:hover { color: var(--ed-red); }
+
+.ed-hero {
+  padding: 80px 48px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  min-height: 80vh;
+}
+.ed-hero-left {
+  animation: fadeSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ed-hero-edition {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-red);
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.ed-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.ed-hero h1 em {
+  font-style: italic;
+  color: var(--ed-red);
+}
+.ed-hero-sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #5A564F;
+  max-width: 480px;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.ed-hero-right {
+  animation: fadeSlideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.ed-matchcard {
+  background: var(--ed-navy);
+  color: #fff;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.ed-matchcard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--ed-red);
+}
+.ed-matchcard-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ed-stone);
+  margin-bottom: 20px;
+}
+.ed-matchcard-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.ed-team-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 28px;
+}
+.ed-vs {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ed-gold);
+  letter-spacing: 0.1em;
+}
+.ed-matchcard-meta {
+  display: flex;
+  gap: 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ed-stone);
+  letter-spacing: 0.05em;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 16px;
+}
+
+.ed-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ed-stone);
+  margin: 0 48px 60px;
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+.ed-stat {
+  background: var(--ed-bg);
+  padding: 32px 28px;
+  text-align: center;
+}
+.ed-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 42px;
+  color: var(--ed-ink);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.ed-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ed-stone);
+}
+
+.ed-pullquote {
+  padding: 40px 48px;
+  border-left: 3px solid var(--ed-red);
+  margin: 0 48px 40px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--ed-navy);
+  animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+/* ═══════════════════════════════════════
+   CONCEPT 2 — TITULO (Cinematic Title Sequence)
+   ═══════════════════════════════════════ */
+#titulo {
+  --tit-bg: #000000;
+  --tit-vermillion: #FF3C00;
+  --tit-white: #FFFFFF;
+  --tit-gray: rgba(255,255,255,0.35);
+  background: var(--tit-bg);
+  color: var(--tit-white);
+  font-family: 'Bebas Neue', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes wipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes lineExtend {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes lineExtendY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes circleExpand {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes titleFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes flickerIn {
+  0% { opacity: 0; }
+  10% { opacity: 0.8; }
+  12% { opacity: 0.2; }
+  20% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* Nav */
+.tit-nav {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 40px 48px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tit-gray);
+}
+.tit-nav a {
+  transition: color 0.3s ease;
+}
+.tit-nav a:hover {
+  color: var(--tit-vermillion);
+}
+
+/* Hero */
+.tit-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 80px 48px;
+}
+
+/* ---- Football Pitch Outline ---- */
+.tit-pitch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
+  height: 72%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Touchlines (top & bottom) */
+.tit-pitch-top,
+.tit-pitch-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--tit-vermillion);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: lineExtend 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tit-pitch-top { top: 0; animation-delay: 0.3s; }
+.tit-pitch-bottom { bottom: 0; animation-delay: 0.35s; }
+
+/* Sidelines (left & right) */
+.tit-pitch-left,
+.tit-pitch-right {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--tit-vermillion);
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: lineExtendY 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.tit-pitch-left { left: 0; animation-delay: 0.5s; }
+.tit-pitch-right { right: 0; animation-delay: 0.55s; }
+
+/* Halfway line */
+.tit-pitch-half {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: var(--tit-vermillion);
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: lineExtendY 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+
+/* Center circle */
+.tit-pitch-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  border: 2px solid var(--tit-vermillion);
+  border-radius: 50%;
+  background: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  animation: circleExpand 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+/* Center spot */
+.tit-pitch-center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--tit-vermillion);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  animation: circleExpand 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+/* Penalty boxes (18-yard) */
+.tit-pitch-box-left,
+.tit-pitch-box-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16%;
+  height: 58%;
+  border: 2px solid var(--tit-vermillion);
+  background: none;
+  opacity: 0;
+}
+.tit-pitch-box-left {
+  left: 0;
+  border-left: none;
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1s forwards;
+}
+.tit-pitch-box-right {
+  right: 0;
+  border-right: none;
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+/* Goal areas (6-yard) */
+.tit-pitch-goal-left,
+.tit-pitch-goal-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6%;
+  height: 28%;
+  border: 2px solid var(--tit-vermillion);
+  background: none;
+  opacity: 0;
+}
+.tit-pitch-goal-left {
+  left: 0;
+  border-left: none;
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+.tit-pitch-goal-right {
+  right: 0;
+  border-right: none;
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+}
+
+/* Penalty arcs */
+.tit-pitch-arc-left,
+.tit-pitch-arc-right {
+  position: absolute;
+  top: 50%;
+  width: 11%;
+  aspect-ratio: 1;
+  border: 2px solid var(--tit-vermillion);
+  border-radius: 50%;
+  background: none;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+.tit-pitch-arc-left {
+  left: 12%;
+  clip-path: inset(0 0 0 50%);
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+.tit-pitch-arc-right {
+  right: 12%;
+  clip-path: inset(0 50% 0 0);
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+}
+
+/* Penalty spots */
+.tit-pitch-pen-left,
+.tit-pitch-pen-right {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--tit-vermillion);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(-50%) scale(0);
+}
+.tit-pitch-pen-left {
+  left: 11%;
+  animation: circleExpand 0.3s ease 1.4s forwards;
+  transform: translateY(-50%) scale(0);
+}
+.tit-pitch-pen-right {
+  right: 11%;
+  animation: circleExpand 0.3s ease 1.45s forwards;
+  transform: translateY(-50%) scale(0);
+}
+/* fix transform for penalty spots (no translate -50%,-50%) */
+.tit-pitch-pen-left,
+.tit-pitch-pen-right {
+  animation-name: penSpotAppear;
+}
+@keyframes penSpotAppear {
+  from { opacity: 0; transform: translateY(-50%) scale(0); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+/* Corner arcs */
+.tit-pitch-corner {
+  position: absolute;
+  width: 3%;
+  aspect-ratio: 1;
+  border: 2px solid var(--tit-vermillion);
+  border-radius: 50%;
+  background: none;
+  opacity: 0;
+  animation: fadeIn 0.4s ease 1.5s forwards;
+}
+.tit-pitch-corner.tl {
+  top: 0; left: 0;
+  clip-path: inset(50% 0 0 50%);
+  transform: translate(-50%, -50%);
+}
+.tit-pitch-corner.tr {
+  top: 0; right: 0;
+  clip-path: inset(50% 50% 0 0);
+  transform: translate(50%, -50%);
+}
+.tit-pitch-corner.bl {
+  bottom: 0; left: 0;
+  clip-path: inset(0 0 50% 50%);
+  transform: translate(-50%, 50%);
+}
+.tit-pitch-corner.br {
+  bottom: 0; right: 0;
+  clip-path: inset(0 50% 50% 0);
+  transform: translate(50%, 50%);
+}
+
+/* Main title block */
+.tit-title-block {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.tit-title-world {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20vw;
+  line-height: 0.82;
+  letter-spacing: 0.05em;
+  display: block;
+  animation: wipeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.tit-title-cup {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20vw;
+  line-height: 0.82;
+  letter-spacing: 0.05em;
+  display: block;
+  animation: wipeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.tit-title-year {
+  font-family: 'Space Mono', monospace;
+  font-size: 6vw;
+  font-weight: 700;
+  color: var(--tit-vermillion);
+  letter-spacing: 0.3em;
+  display: block;
+  text-align: right;
+  padding-right: 5%;
+  margin-top: 10px;
+  animation: wipeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+
+/* Thin rule under the title */
+.tit-title-rule {
+  width: 120px;
+  height: 1px;
+  background: var(--tit-vermillion);
+  margin: 40px auto 0;
+  transform-origin: center;
+  transform: scaleX(0);
+  animation: lineExtend 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+/* Subtitle */
+.tit-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tit-gray);
+  margin-top: 24px;
+  animation: titleFadeUp 0.8s ease 1.5s both;
+}
+
+/* NOW SHOWING section */
+.tit-now-showing {
+  position: relative;
+  z-index: 2;
+  padding: 0 48px 80px;
+}
+
+.tit-now-showing-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tit-vermillion);
+  margin-bottom: 32px;
+  padding-top: 0;
+  animation: flickerIn 0.6s ease 1.8s both;
+}
+
+.tit-now-showing-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,60,0,0.2);
+  margin-bottom: 40px;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: lineExtend 1s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+}
+
+/* Film billing block — the narrow condensed credits type */
+.tit-billing {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  animation: titleFadeUp 0.8s ease 2s both;
+}
+
+.tit-billing-match {
+  text-align: center;
+}
+
+.tit-billing-vs {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.2);
+  margin: 8px 0;
+}
+
+.tit-billing-team {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.tit-billing-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+/* Billing block — narrow condensed type like movie poster credits */
+.tit-billing-credits {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 2;
+  max-width: 600px;
+  margin: 48px auto 0;
+  animation: titleFadeUp 0.6s ease 2.3s both;
+}
+
+.tit-billing-credits strong {
+  font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+/* (vertical accent line removed — replaced by pitch outline) */
+
+/* ═══════════════════════════════════════
+   CONCEPT 3 — FANZINE (Brutalist Football Culture)
+   ═══════════════════════════════════════ */
+#fanzine {
+  --fan-bg: #EBEBEB;
+  --fan-ink: #0D0D0D;
+  --fan-yellow: #E8FF00;
+  --fan-violet: #5B21B6;
+  --fan-white: #FFFFFF;
+  background: var(--fan-bg);
+  color: var(--fan-ink);
+  font-family: 'IBM Plex Mono', monospace;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+/* Registration/crop marks */
+.fan-crop-tl, .fan-crop-tr, .fan-crop-bl, .fan-crop-br {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  z-index: 10;
+  pointer-events: none;
+}
+.fan-crop-tl { top: 16px; left: 16px; }
+.fan-crop-tr { top: 16px; right: 16px; }
+.fan-crop-bl { bottom: 16px; left: 16px; }
+.fan-crop-br { bottom: 16px; right: 16px; }
+.fan-crop-tl::before, .fan-crop-tr::before, .fan-crop-bl::before, .fan-crop-br::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0;
+  width: 100%; height: 1px;
+  background: var(--fan-ink);
+  opacity: 0.25;
+}
+.fan-crop-tl::after, .fan-crop-tr::after, .fan-crop-bl::after, .fan-crop-br::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0;
+  width: 1px; height: 100%;
+  background: var(--fan-ink);
+  opacity: 0.25;
+}
+
+/* Nav bar */
+.fan-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 48px;
+  border-bottom: 4px solid var(--fan-ink);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fan-nav a {
+  color: var(--fan-ink);
+  transition: none;
+}
+.fan-nav a:hover {
+  color: var(--fan-violet);
+  background: var(--fan-yellow);
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+/* Full-width thick rule */
+.fan-rule {
+  width: 100%;
+  height: 6px;
+  background: var(--fan-ink);
+}
+
+/* Hero section */
+.fan-hero {
+  min-height: 90vh;
+  position: relative;
+  padding: 60px 48px 80px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.fan-hero-type {
+  position: relative;
+  overflow: hidden;
+}
+
+.fan-hero-world {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 25vw;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  color: var(--fan-ink);
+  margin-left: -3vw;
+  display: block;
+  animation: fadeSlideUp 0.5s ease 0.1s both;
+}
+
+.fan-hero-cup {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18vw;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--fan-ink);
+  margin-left: 15vw;
+  display: block;
+  animation: fadeSlideUp 0.5s ease 0.2s both;
+}
+
+.fan-hero-26 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18vw;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--fan-ink);
+  margin-left: 15vw;
+  display: inline-block;
+  animation: fadeSlideUp 0.5s ease 0.3s both;
+}
+
+/* Right sidebar — team names stacked vertically */
+.fan-hero-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 20px;
+  animation: fadeSlideUp 0.5s ease 0.4s both;
+}
+
+.fan-sidebar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fan-violet);
+  margin-bottom: 8px;
+  transform: rotate(-90deg);
+  transform-origin: left top;
+  position: absolute;
+  right: -20px;
+  top: 100px;
+  white-space: nowrap;
+}
+
+.fan-sidebar-team {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--fan-ink);
+  padding: 12px 0;
+}
+
+.fan-sidebar-team:last-child {
+  border-bottom: none;
+}
+
+.fan-sidebar-vs {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--fan-violet);
+  padding: 6px 0;
+  text-transform: uppercase;
+}
+
+/* Info clipping block */
+.fan-clipping {
+  background: var(--fan-yellow);
+  padding: 24px 28px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--fan-ink);
+  margin: -20px 48px 40px;
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  border-radius: 0;
+  animation: fadeSlideUp 0.5s ease 0.6s both;
+}
+
+.fan-clipping-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--fan-ink);
+  padding-bottom: 8px;
+}
+
+.fan-clipping-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+}
+
+.fan-clipping-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(13,13,13,0.15);
+}
+
+.fan-clipping-stat .val {
+  font-weight: 700;
+}
+
+/* Fanzine layout grid — uneven columns */
+.fan-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 2px;
+  background: var(--fan-ink);
+  margin: 0 48px 60px;
+  animation: fadeSlideUp 0.5s ease 0.7s both;
+}
+
+.fan-grid-cell {
+  background: var(--fan-bg);
+  padding: 20px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+}
+
+.fan-grid-cell-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: var(--fan-violet);
+}
+
+.fan-grid-cell.highlight {
+  background: var(--fan-ink);
+  color: var(--fan-yellow);
+}
+
+.fan-grid-cell.highlight .fan-grid-cell-title {
+  color: var(--fan-yellow);
+}
+
+/* Rotated sidebar label */
+.fan-rotated-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fan-violet);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0 8px;
+}
+
+/* ═══════════════════════════════════════
+   CONCEPT 4 — ESTADISTICA
+   ═══════════════════════════════════════ */
+#estadistica {
+  --est-bg: #FAFAFA;
+  --est-ink: #111111;
+  --est-grid: #E5E5E5;
+  --est-green: #00A651;
+  --est-red: #DC2626;
+  --est-amber: #F59E0B;
+  --est-blue: #2563EB;
+  --est-faded: #9CA3AF;
+  --est-hover: #F3F4F6;
+  background: var(--est-bg);
+  color: var(--est-ink);
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.est-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  border-bottom: 1px solid var(--est-grid);
+  font-size: 13px;
+}
+.est-logo {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.est-nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--est-faded);
+}
+.est-nav-links a:hover { color: var(--est-ink); }
+.est-tz {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--est-faded);
+  background: var(--est-hover);
+  padding: 4px 10px;
+  border: 1px solid var(--est-grid);
+}
+
+.est-hero {
+  padding: 40px;
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1px;
+  background: var(--est-grid);
+}
+.est-hero-left {
+  background: var(--est-bg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.est-hero-left h1 {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  animation: fadeSlideUp 0.5s ease 0.1s both;
+}
+.est-hero-left h1 .mono {
+  font-family: 'Fira Code', monospace;
+  font-size: 24px;
+  color: var(--est-faded);
+}
+.est-meta-block {
+  animation: fadeSlideUp 0.5s ease 0.25s both;
+}
+.est-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--est-grid);
+  font-size: 12px;
+}
+.est-meta-row .label { color: var(--est-faded); font-weight: 500; }
+.est-meta-row .value {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.est-hero-right {
+  background: var(--est-bg);
+  padding: 0;
+  overflow: hidden;
+}
+.est-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  animation: fadeIn 0.5s ease 0.3s both;
+}
+.est-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.est-table th {
+  background: var(--est-hover);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--est-faded);
+  border-bottom: 1px solid var(--est-grid);
+  white-space: nowrap;
+}
+.est-table th.num { text-align: center; }
+.est-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--est-grid);
+  white-space: nowrap;
+}
+.est-table td.num {
+  text-align: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+}
+.est-table tr:hover td { background: var(--est-hover); }
+.est-table .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.est-table .team-cell .flag { font-size: 16px; }
+.est-pos { width: 24px; font-family: 'Fira Code', monospace; font-size: 11px; color: var(--est-faded); text-align: center; }
+.est-qual { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+.est-qual.q1 { background: var(--est-green); }
+.est-qual.q2 { background: var(--est-blue); }
+.est-qual.q3 { background: var(--est-amber); }
+
+.est-ticker {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--est-ink);
+  color: var(--est-faded);
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  padding: 8px 40px;
+  display: none;
+  justify-content: space-between;
+  z-index: 1000;
+  letter-spacing: 0.02em;
+}
+#estadistica.active ~ .design-switcher { bottom: 48px; }
+
+/* ═══════════════════════════════════════
+   CONCEPT 5 — CONTINENTAL
+   ═══════════════════════════════════════ */
+#continental {
+  --con-ink: #0A0A0A;
+  --con-cream: #F5F3EF;
+  --con-gold: #C4A35A;
+  --con-mex-terra: #C45B3E;
+  --con-mex-marigold: #F5A623;
+  --con-mex-teal: #1A6B5C;
+  --con-usa-blue: #0055FF;
+  --con-usa-red: #FF0033;
+  --con-can-crimson: #A01830;
+  --con-can-pine: #1B4332;
+  background: var(--con-ink);
+  color: var(--con-cream);
+  font-family: 'Syne', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.con-geobar {
+  width: 100%;
+  padding: 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(245,243,239,0.08);
+  position: relative;
+}
+.con-geobar-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(245,243,239,0.1);
+  position: relative;
+  margin: 0 12px;
+}
+.con-geobar-fill {
+  position: absolute;
+  top: 0; left: 0; height: 100%;
+  background: linear-gradient(90deg, var(--con-can-pine), var(--con-usa-blue), var(--con-mex-terra));
+  width: 100%;
+  opacity: 0.6;
+}
+.con-geobar-dot {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.con-geobar-dot:hover { transform: translateY(-50%) scale(1.5); }
+.con-geobar-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,243,239,0.4);
+  font-family: 'Fira Code', monospace;
+  white-space: nowrap;
+}
+
+.con-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+}
+.con-logo {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.con-nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245,243,239,0.4);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.con-nav-links a:hover { color: var(--con-gold); }
+
+.con-hero {
+  min-height: 80vh;
+  padding: 60px 48px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+}
+.con-hero::before {
+  content: '';
+  position: absolute;
+  top: 20%; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,91,62,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.con-hero-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--con-gold);
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.6s ease 0.1s both;
+}
+.con-hero h1 {
+  font-weight: 800;
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.6s ease 0.2s both;
+}
+.con-hero h1 .mexico { color: var(--con-mex-terra); }
+.con-hero h1 .usa { color: var(--con-usa-blue); }
+.con-hero h1 .canada { color: var(--con-can-crimson); }
+.con-hero-sub {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(245,243,239,0.5);
+  max-width: 460px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 0.6s ease 0.35s both;
+}
+
+.con-region-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeSlideLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.con-region-card {
+  padding: 24px;
+  border: 1px solid rgba(245,243,239,0.08);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.con-region-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  transition: width 0.3s ease;
+}
+.con-region-card.mexico::before { background: var(--con-mex-terra); }
+.con-region-card.usa::before { background: var(--con-usa-blue); }
+.con-region-card.canada::before { background: var(--con-can-crimson); }
+.con-region-card:hover::before { width: 6px; }
+.con-region-card:hover {
+  border-color: rgba(245,243,239,0.15);
+  background: rgba(255,255,255,0.02);
+}
+.con-region-name {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.con-region-meta {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: rgba(245,243,239,0.35);
+  letter-spacing: 0.03em;
+}
+
+.con-host-flags {
+  display: flex;
+  gap: 20px;
+  animation: fadeSlideUp 0.6s ease 0.5s both;
+}
+.con-flag-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245,243,239,0.6);
+}
+.con-flag-item .emoji { font-size: 22px; }
+
+/* ═══════════════════════════════════════
+   DESIGN SWITCHER
+   ═══════════════════════════════════════ */
+.design-switcher {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: 'Instrument Sans', 'DM Sans', sans-serif;
+}
+.switcher-toggle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.switcher-toggle:hover {
+  transform: scale(1.1);
+  border-color: rgba(255,255,255,0.5);
+}
+.switcher-panel {
+  display: none;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 8px;
+  min-width: 240px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+.switcher-panel.open { display: block; }
+.switcher-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border: none;
+  background: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+}
+.switcher-option:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.switcher-option.active { color: #fff; }
+.switcher-option .num {
+  font-family: 'Fira Code', 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+.switcher-option.active .num {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .ed-hero { grid-template-columns: 1fr; padding: 40px 24px 40px; }
+  .ed-stats-row { grid-template-columns: repeat(2, 1fr); margin: 0 24px 40px; }
+  .ed-nav { padding: 16px 24px; }
+  .ed-pullquote { margin: 0 24px 40px; padding: 20px 24px; font-size: 18px; }
+
+  .tit-hero { padding: 60px 24px; }
+  .tit-title-world, .tit-title-cup { font-size: 28vw; }
+  .tit-pitch { width: 90%; height: 65%; }
+  .tit-billing { flex-direction: column; gap: 20px; }
+  .tit-billing-team { font-size: 32px; }
+  .tit-now-showing { padding: 0 24px 60px; }
+  .tit-nav { gap: 24px; padding: 30px 24px; font-size: 10px; }
+
+  .fan-hero { grid-template-columns: 1fr; }
+  .fan-hero-world { font-size: 30vw; }
+  .fan-hero-cup, .fan-hero-26 { font-size: 22vw; }
+  .fan-sidebar-team { font-size: 36px; }
+  .fan-nav { padding: 12px 24px; gap: 20px; font-size: 11px; }
+  .fan-clipping { margin: -20px 24px 40px; }
+  .fan-grid { grid-template-columns: 1fr; margin: 0 24px 40px; }
+
+  .est-hero { grid-template-columns: 1fr; }
+  .est-hero-left { padding: 24px; }
+
+  .con-hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     CONCEPT 1 — MATCHDAY EDITORIAL
+     ═══════════════════════════════════════ -->
+<div id="editorial" class="design-page active">
+  <div class="ed-dateline">
+    <div class="ed-dateline-inner">
+      <span><span class="dot"></span>Group Stage · Day 1 of 17 · 0 of 72 matches played</span>
+      <span><span class="dot"></span>Mexico vs South Africa · Opening Match · Estadio Azteca · June 11, 2026</span>
+      <span><span class="dot"></span>48 Nations · 16 Venues · 3 Host Countries · 104 Matches</span>
+      <span><span class="dot"></span>Group Stage · Day 1 of 17 · 0 of 72 matches played</span>
+      <span><span class="dot"></span>Mexico vs South Africa · Opening Match · Estadio Azteca · June 11, 2026</span>
+      <span><span class="dot"></span>48 Nations · 16 Venues · 3 Host Countries · 104 Matches</span>
+    </div>
+  </div>
+  <nav class="ed-nav">
+    <div class="ed-masthead">The World Cup Folio</div>
+    <div class="ed-nav-links">
+      <a href="#">Schedule</a>
+      <a href="#">Groups</a>
+      <a href="#">Bracket</a>
+      <a href="#">Teams</a>
+      <a href="#">Predictions</a>
+    </div>
+  </nav>
+  <div class="ed-hero">
+    <div class="ed-hero-left">
+      <div class="ed-hero-edition">Vol. XXIII · Summer 2026 Edition</div>
+      <h1>The <em>Beautiful</em> Game Returns</h1>
+      <p class="ed-hero-sub">Forty-eight nations. Three host countries. One hundred and four matches across thirty-nine days. The largest FIFA World Cup in history begins June 11 in Mexico City.</p>
+    </div>
+    <div class="ed-hero-right">
+      <div class="ed-matchcard">
+        <div class="ed-matchcard-label">Opening Match · Match 1 of 104</div>
+        <div class="ed-matchcard-teams">
+          <span class="ed-team-name">Mexico</span>
+          <span class="ed-vs">VS</span>
+          <span class="ed-team-name">South Africa</span>
+        </div>
+        <div class="ed-matchcard-meta">
+          <span>June 11, 2026</span>
+          <span>15:00 ET</span>
+          <span>Estadio Azteca, Mexico City</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ed-stats-row">
+    <div class="ed-stat">
+      <div class="ed-stat-num">48</div>
+      <div class="ed-stat-label">Nations</div>
+    </div>
+    <div class="ed-stat">
+      <div class="ed-stat-num">104</div>
+      <div class="ed-stat-label">Matches</div>
+    </div>
+    <div class="ed-stat">
+      <div class="ed-stat-num">16</div>
+      <div class="ed-stat-label">Venues</div>
+    </div>
+    <div class="ed-stat">
+      <div class="ed-stat-num">39</div>
+      <div class="ed-stat-label">Days</div>
+    </div>
+  </div>
+  <blockquote class="ed-pullquote">
+    "For the first time in history, twelve groups of four will battle through the group stage — and eight third-placed teams will live to fight another day."
+  </blockquote>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONCEPT 2 — TITULO (Cinematic Title Sequence)
+     ═══════════════════════════════════════ -->
+<div id="titulo" class="design-page">
+  <nav class="tit-nav">
+    <a href="#">Schedule</a>
+    <a href="#">Groups</a>
+    <a href="#">Bracket</a>
+    <a href="#">Simulate</a>
+  </nav>
+
+  <div class="tit-hero">
+    <!-- Football Pitch Outline -->
+    <div class="tit-pitch">
+      <!-- Touchlines & sidelines -->
+      <div class="tit-pitch-top"></div>
+      <div class="tit-pitch-bottom"></div>
+      <div class="tit-pitch-left"></div>
+      <div class="tit-pitch-right"></div>
+      <!-- Halfway line & center -->
+      <div class="tit-pitch-half"></div>
+      <div class="tit-pitch-center-circle"></div>
+      <div class="tit-pitch-center-dot"></div>
+      <!-- Penalty boxes (18-yard) -->
+      <div class="tit-pitch-box-left"></div>
+      <div class="tit-pitch-box-right"></div>
+      <!-- Goal areas (6-yard) -->
+      <div class="tit-pitch-goal-left"></div>
+      <div class="tit-pitch-goal-right"></div>
+      <!-- Penalty arcs -->
+      <div class="tit-pitch-arc-left"></div>
+      <div class="tit-pitch-arc-right"></div>
+      <!-- Penalty spots -->
+      <div class="tit-pitch-pen-left"></div>
+      <div class="tit-pitch-pen-right"></div>
+      <!-- Corner arcs -->
+      <div class="tit-pitch-corner tl"></div>
+      <div class="tit-pitch-corner tr"></div>
+      <div class="tit-pitch-corner bl"></div>
+      <div class="tit-pitch-corner br"></div>
+    </div>
+
+    <!-- Title block -->
+    <div class="tit-title-block">
+      <span class="tit-title-world">WORLD</span>
+      <span class="tit-title-cup">CUP</span>
+      <span class="tit-title-year">2026</span>
+      <div class="tit-title-rule"></div>
+      <div class="tit-subtitle">Canada · United States · Mexico</div>
+    </div>
+  </div>
+
+  <!-- NOW SHOWING section -->
+  <div class="tit-now-showing">
+    <div class="tit-now-showing-rule"></div>
+    <div class="tit-now-showing-label">Now Showing</div>
+
+    <div class="tit-billing">
+      <div class="tit-billing-match">
+        <div class="tit-billing-team">MEXICO</div>
+        <div class="tit-billing-vs">— VS —</div>
+        <div class="tit-billing-team">SOUTH AFRICA</div>
+
+        <div class="tit-billing-meta">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.3);">OPENING MATCH</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Billing credits block like movie poster bottom -->
+    <div class="tit-billing-credits">
+      <strong>Estadio Azteca</strong> · Mexico City · June 11, 2026 · 15:00 ET<br>
+      48 Nations · 16 Venues · 104 Matches · 39 Days<br>
+      <strong>Group Stage</strong> Jun 11 – Jun 27 · <strong>Knockout</strong> Jun 28 – Jul 19<br>
+      <strong>Final</strong> MetLife Stadium, East Rutherford, NJ
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONCEPT 3 — FANZINE (Brutalist Football Culture)
+     ═══════════════════════════════════════ -->
+<div id="fanzine" class="design-page">
+  <!-- Crop marks -->
+  <div class="fan-crop-tl"></div>
+  <div class="fan-crop-tr"></div>
+  <div class="fan-crop-bl"></div>
+  <div class="fan-crop-br"></div>
+
+  <nav class="fan-nav">
+    <a href="#">Schedule</a>
+    <a href="#">Groups</a>
+    <a href="#">Bracket</a>
+    <a href="#">Simulate</a>
+    <a href="#">Teams</a>
+  </nav>
+
+  <div class="fan-rule"></div>
+
+  <div class="fan-hero">
+    <div class="fan-hero-type">
+      <span class="fan-hero-world">WORLD</span>
+      <span class="fan-hero-cup">CUP</span>
+      <span class="fan-hero-26">'26</span>
+    </div>
+
+    <div class="fan-hero-sidebar">
+      <div class="fan-sidebar-team">MEXICO</div>
+      <div class="fan-sidebar-vs">— versus —</div>
+      <div class="fan-sidebar-team">SOUTH AFRICA</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--fan-violet);margin-top:16px;padding-top:12px;border-top:2px solid var(--fan-ink);">
+        Opening Match<br>
+        June 11, 2026<br>
+        Estadio Azteca<br>
+        Mexico City
+      </div>
+    </div>
+  </div>
+
+  <!-- Torn-out clipping -->
+  <div class="fan-clipping">
+    <div class="fan-clipping-title">Tournament Facts</div>
+    <div class="fan-clipping-grid">
+      <div class="fan-clipping-stat"><span>Nations</span><span class="val">48</span></div>
+      <div class="fan-clipping-stat"><span>Matches</span><span class="val">104</span></div>
+      <div class="fan-clipping-stat"><span>Venues</span><span class="val">16</span></div>
+      <div class="fan-clipping-stat"><span>Groups</span><span class="val">12</span></div>
+      <div class="fan-clipping-stat"><span>Duration</span><span class="val">39 days</span></div>
+      <div class="fan-clipping-stat"><span>Hosts</span><span class="val">3</span></div>
+    </div>
+  </div>
+
+  <!-- Fanzine grid layout -->
+  <div class="fan-grid">
+    <div class="fan-grid-cell">
+      <div class="fan-grid-cell-title">Group Stage</div>
+      Jun 11 – Jun 27<br>
+      72 matches across 12 groups of 4.<br>
+      Top 2 + 8 best 3rd-placed advance.
+    </div>
+    <div class="fan-grid-cell highlight">
+      <div class="fan-grid-cell-title">Knockout</div>
+      Jun 28 – Jul 19<br>
+      32 teams. Single elimination.
+    </div>
+    <div class="fan-grid-cell">
+      <div class="fan-grid-cell-title">The Final</div>
+      July 19, 2026<br>
+      MetLife Stadium<br>
+      East Rutherford, NJ
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONCEPT 4 — ESTADISTICA
+     ═══════════════════════════════════════ -->
+<div id="estadistica" class="design-page">
+  <div class="est-topbar">
+    <div class="est-logo">FIFA WC26 SIMULATOR</div>
+    <div class="est-nav-links">
+      <a href="#">Schedule</a>
+      <a href="#">Groups</a>
+      <a href="#">Bracket</a>
+      <a href="#">Analysis</a>
+    </div>
+    <div class="est-tz">UTC-05:00 ET</div>
+  </div>
+  <div class="est-hero">
+    <div class="est-hero-left">
+      <div>
+        <h1>World Cup<br><span class="mono">2026</span><br>Simulator</h1>
+      </div>
+      <div class="est-meta-block">
+        <div class="est-meta-row"><span class="label">Tournament</span><span class="value">FIFA World Cup 2026</span></div>
+        <div class="est-meta-row"><span class="label">Teams</span><span class="value">48</span></div>
+        <div class="est-meta-row"><span class="label">Groups</span><span class="value">12</span></div>
+        <div class="est-meta-row"><span class="label">Total matches</span><span class="value">104</span></div>
+        <div class="est-meta-row"><span class="label">Group stage</span><span class="value">Jun 11 – Jun 27</span></div>
+        <div class="est-meta-row"><span class="label">Knockout</span><span class="value">Jun 28 – Jul 19</span></div>
+        <div class="est-meta-row"><span class="label">Final venue</span><span class="value">MetLife Stadium, NJ</span></div>
+        <div class="est-meta-row"><span class="label">Advance rule</span><span class="value">Top 2 + 8 best 3rd</span></div>
+      </div>
+    </div>
+    <div class="est-hero-right">
+      <table class="est-table">
+        <thead>
+          <tr>
+            <th style="width:32px">#</th>
+            <th>Team</th>
+            <th>Group</th>
+            <th class="num">P</th>
+            <th class="num">W</th>
+            <th class="num">D</th>
+            <th class="num">L</th>
+            <th class="num">GF</th>
+            <th class="num">GA</th>
+            <th class="num">GD</th>
+            <th class="num">Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="est-pos">1</td><td><div class="team-cell"><span class="flag">🇲🇽</span> Mexico</div></td><td>A</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">2</td><td><div class="team-cell"><span class="flag">🇿🇦</span> South Africa</div></td><td>A</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">3</td><td><div class="team-cell"><span class="flag">🇰🇷</span> South Korea</div></td><td>A</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">4</td><td><div class="team-cell"><span class="flag">🏳️</span> TBD (PO-D)</div></td><td>A</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos" style="border-top: 2px solid var(--est-grid)">1</td><td style="border-top: 2px solid var(--est-grid)"><div class="team-cell"><span class="flag">🇨🇦</span> Canada</div></td><td style="border-top: 2px solid var(--est-grid)">B</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td></tr>
+          <tr><td class="est-pos">2</td><td><div class="team-cell"><span class="flag">🇨🇭</span> Switzerland</div></td><td>B</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">3</td><td><div class="team-cell"><span class="flag">🇶🇦</span> Qatar</div></td><td>B</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">4</td><td><div class="team-cell"><span class="flag">🏳️</span> TBD (PO-A)</div></td><td>B</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos" style="border-top: 2px solid var(--est-grid)">1</td><td style="border-top: 2px solid var(--est-grid)"><div class="team-cell"><span class="flag">🇧🇷</span> Brazil</div></td><td style="border-top: 2px solid var(--est-grid)">C</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td><td class="num" style="border-top: 2px solid var(--est-grid)">0</td></tr>
+          <tr><td class="est-pos">2</td><td><div class="team-cell"><span class="flag">🇲🇦</span> Morocco</div></td><td>C</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">3</td><td><div class="team-cell"><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span> Scotland</div></td><td>C</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="est-pos">4</td><td><div class="team-cell"><span class="flag">🇭🇹</span> Haiti</div></td><td>C</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="est-ticker" id="estTicker">
+    <span>0/48 teams qualified</span>
+    <span>0/72 group matches decided</span>
+    <span>3rd place: 0/8 determined</span>
+    <span>Your accuracy: —%</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONCEPT 5 — CONTINENTAL
+     ═══════════════════════════════════════ -->
+<div id="continental" class="design-page">
+  <div class="con-geobar">
+    <span class="con-geobar-label">Vancouver</span>
+    <div class="con-geobar-track">
+      <div class="con-geobar-fill"></div>
+      <div class="con-geobar-dot" style="left:3%; background:var(--con-can-pine)" title="Vancouver"></div>
+      <div class="con-geobar-dot" style="left:8%; background:var(--con-can-crimson)" title="Toronto"></div>
+      <div class="con-geobar-dot" style="left:15%; background:var(--con-usa-blue)" title="Seattle"></div>
+      <div class="con-geobar-dot" style="left:22%; background:var(--con-usa-blue)" title="San Francisco"></div>
+      <div class="con-geobar-dot" style="left:28%; background:var(--con-usa-blue)" title="Los Angeles"></div>
+      <div class="con-geobar-dot" style="left:40%; background:var(--con-usa-blue)" title="Dallas"></div>
+      <div class="con-geobar-dot" style="left:44%; background:var(--con-usa-blue)" title="Kansas City"></div>
+      <div class="con-geobar-dot" style="left:48%; background:var(--con-usa-blue)" title="Houston"></div>
+      <div class="con-geobar-dot" style="left:60%; background:var(--con-usa-blue)" title="Atlanta"></div>
+      <div class="con-geobar-dot" style="left:65%; background:var(--con-usa-blue)" title="Miami"></div>
+      <div class="con-geobar-dot" style="left:75%; background:var(--con-usa-blue)" title="Philadelphia"></div>
+      <div class="con-geobar-dot" style="left:78%; background:var(--con-usa-blue)" title="New York/NJ"></div>
+      <div class="con-geobar-dot" style="left:82%; background:var(--con-usa-blue)" title="Boston"></div>
+      <div class="con-geobar-dot" style="left:88%; background:var(--con-mex-terra)" title="Monterrey"></div>
+      <div class="con-geobar-dot" style="left:92%; background:var(--con-mex-terra)" title="Guadalajara"></div>
+      <div class="con-geobar-dot" style="left:97%; background:var(--con-mex-terra)" title="Mexico City"></div>
+    </div>
+    <span class="con-geobar-label">Mexico City</span>
+  </div>
+  <nav class="con-nav">
+    <div class="con-logo">WC26 Simulator</div>
+    <div class="con-nav-links">
+      <a href="#">Schedule</a>
+      <a href="#">Groups</a>
+      <a href="#">Bracket</a>
+      <a href="#">Venues</a>
+    </div>
+  </nav>
+  <div class="con-hero">
+    <div>
+      <div class="con-hero-tag">Canada · USA · Mexico — June 11 to July 19</div>
+      <h1>Three<br>Nations,<br>One <span class="mexico">Beau</span><span class="usa">ti</span><span class="canada">ful</span> Game</h1>
+      <p class="con-hero-sub">The first World Cup to span a continent. Forty-eight teams across sixteen venues from Vancouver to Mexico City. Predict every match and trace your champion's journey across North America.</p>
+      <div class="con-host-flags">
+        <div class="con-flag-item"><span class="emoji">🇨🇦</span> Canada</div>
+        <div class="con-flag-item"><span class="emoji">🇺🇸</span> United States</div>
+        <div class="con-flag-item"><span class="emoji">🇲🇽</span> Mexico</div>
+      </div>
+    </div>
+    <div class="con-region-cards">
+      <div class="con-region-card mexico">
+        <div class="con-region-name">Mexico</div>
+        <div class="con-region-meta">3 venues · 13 matches · Estadio Azteca, BBVA, Akron</div>
+      </div>
+      <div class="con-region-card usa">
+        <div class="con-region-name">United States</div>
+        <div class="con-region-meta">11 venues · 78 matches · incl. all QF, SF, and Final</div>
+      </div>
+      <div class="con-region-card canada">
+        <div class="con-region-name">Canada</div>
+        <div class="con-region-meta">2 venues · 13 matches · BC Place, BMO Field</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DESIGN SWITCHER
+     ═══════════════════════════════════════ -->
+<div class="design-switcher">
+  <div class="switcher-panel" id="switcherPanel">
+    <button class="switcher-option active" data-target="editorial">
+      <span class="num">1</span> Matchday Editorial
+    </button>
+    <button class="switcher-option" data-target="titulo">
+      <span class="num">2</span> Titulo
+    </button>
+    <button class="switcher-option" data-target="fanzine">
+      <span class="num">3</span> Fanzine
+    </button>
+    <button class="switcher-option" data-target="estadistica">
+      <span class="num">4</span> Estadistica
+    </button>
+    <button class="switcher-option" data-target="continental">
+      <span class="num">5</span> Continental
+    </button>
+  </div>
+  <button class="switcher-toggle" id="switcherToggle" title="Switch design">&#9670;</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DESIGN SWITCHER LOGIC
+// ═══════════════════════════════════════
+const toggle = document.getElementById('switcherToggle');
+const panel = document.getElementById('switcherPanel');
+const options = document.querySelectorAll('.switcher-option');
+const pages = document.querySelectorAll('.design-page');
+const estTicker = document.getElementById('estTicker');
+
+toggle.addEventListener('click', () => {
+  panel.classList.toggle('open');
+});
+
+options.forEach(opt => {
+  opt.addEventListener('click', () => {
+    const target = opt.dataset.target;
+
+    // hide all pages
+    pages.forEach(p => p.classList.remove('active'));
+    // show target
+    document.getElementById(target).classList.add('active');
+
+    // update active state
+    options.forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+
+    // close panel
+    panel.classList.remove('open');
+
+    // show/hide estadistica ticker
+    estTicker.style.display = target === 'estadistica' ? 'flex' : 'none';
+
+    // re-trigger animations by forcing reflow
+    const activePage = document.getElementById(target);
+    activePage.style.animation = 'none';
+    activePage.offsetHeight; // force reflow
+    activePage.style.animation = '';
+
+    // Re-trigger titulo animations when switching to it
+    if (target === 'titulo') {
+      const titAnimated = activePage.querySelectorAll('.tit-pitch-top, .tit-pitch-bottom, .tit-pitch-left, .tit-pitch-right, .tit-pitch-half, .tit-pitch-center-circle, .tit-pitch-center-dot, .tit-pitch-box-left, .tit-pitch-box-right, .tit-pitch-goal-left, .tit-pitch-goal-right, .tit-pitch-arc-left, .tit-pitch-arc-right, .tit-pitch-pen-left, .tit-pitch-pen-right, .tit-pitch-corner, .tit-title-world, .tit-title-cup, .tit-title-year, .tit-title-rule, .tit-subtitle, .tit-now-showing-rule, .tit-now-showing-label, .tit-billing, .tit-billing-credits');
+      titAnimated.forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+  });
+});
+
+// close panel on outside click
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.design-switcher')) {
+    panel.classList.remove('open');
+  }
+});
+
+// keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  const num = parseInt(e.key);
+  if (num >= 1 && num <= 5) {
+    options[num - 1].click();
+  }
+});
+</script>
+</body>
+</html>

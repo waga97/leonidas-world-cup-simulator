@@ -1,0 +1,158 @@
+/**
+ * Static venue data for the 2026 FIFA World Cup simulator.
+ *
+ * All 16 stadiums across the United States, Canada, and Mexico
+ * with IANA timezone identifiers for local time display.
+ */
+
+import type { Venue } from '@/types'
+
+export const VENUES: Record<string, Venue> = {
+  dallas: {
+    id: 'dallas',
+    fifaName: 'Dallas Stadium',
+    stadiumName: 'AT&T Stadium',
+    city: 'Arlington, TX',
+    country: 'USA',
+    capacity: 94000,
+    timezone: 'America/Chicago',
+  },
+  mexico_city: {
+    id: 'mexico_city',
+    fifaName: 'Mexico City Stadium',
+    stadiumName: 'Estadio Azteca',
+    city: 'Mexico City',
+    country: 'MEX',
+    capacity: 87523,
+    timezone: 'America/Mexico_City',
+  },
+  new_york: {
+    id: 'new_york',
+    fifaName: 'New York/NJ Stadium',
+    stadiumName: 'MetLife Stadium',
+    city: 'East Rutherford, NJ',
+    country: 'USA',
+    capacity: 82500,
+    timezone: 'America/New_York',
+  },
+  kansas_city: {
+    id: 'kansas_city',
+    fifaName: 'Kansas City Stadium',
+    stadiumName: 'Arrowhead Stadium',
+    city: 'Kansas City, MO',
+    country: 'USA',
+    capacity: 76416,
+    timezone: 'America/Chicago',
+  },
+  atlanta: {
+    id: 'atlanta',
+    fifaName: 'Atlanta Stadium',
+    stadiumName: 'Mercedes-Benz Stadium',
+    city: 'Atlanta, GA',
+    country: 'USA',
+    capacity: 75000,
+    timezone: 'America/New_York',
+  },
+  houston: {
+    id: 'houston',
+    fifaName: 'Houston Stadium',
+    stadiumName: 'NRG Stadium',
+    city: 'Houston, TX',
+    country: 'USA',
+    capacity: 72000,
+    timezone: 'America/Chicago',
+  },
+  san_francisco: {
+    id: 'san_francisco',
+    fifaName: 'San Francisco Stadium',
+    stadiumName: "Levi's Stadium",
+    city: 'Santa Clara, CA',
+    country: 'USA',
+    capacity: 71000,
+    timezone: 'America/Los_Angeles',
+  },
+  los_angeles: {
+    id: 'los_angeles',
+    fifaName: 'Los Angeles Stadium',
+    stadiumName: 'SoFi Stadium',
+    city: 'Inglewood, CA',
+    country: 'USA',
+    capacity: 70000,
+    timezone: 'America/Los_Angeles',
+  },
+  philadelphia: {
+    id: 'philadelphia',
+    fifaName: 'Philadelphia Stadium',
+    stadiumName: 'Lincoln Financial Field',
+    city: 'Philadelphia, PA',
+    country: 'USA',
+    capacity: 69000,
+    timezone: 'America/New_York',
+  },
+  seattle: {
+    id: 'seattle',
+    fifaName: 'Seattle Stadium',
+    stadiumName: 'Lumen Field',
+    city: 'Seattle, WA',
+    country: 'USA',
+    capacity: 69000,
+    timezone: 'America/Los_Angeles',
+  },
+  boston: {
+    id: 'boston',
+    fifaName: 'Boston Stadium',
+    stadiumName: 'Gillette Stadium',
+    city: 'Foxborough, MA',
+    country: 'USA',
+    capacity: 65000,
+    timezone: 'America/New_York',
+  },
+  miami: {
+    id: 'miami',
+    fifaName: 'Miami Stadium',
+    stadiumName: 'Hard Rock Stadium',
+    city: 'Miami Gardens, FL',
+    country: 'USA',
+    capacity: 65000,
+    timezone: 'America/New_York',
+  },
+  vancouver: {
+    id: 'vancouver',
+    fifaName: 'Vancouver Stadium',
+    stadiumName: 'BC Place',
+    city: 'Vancouver, BC',
+    country: 'CAN',
+    capacity: 54000,
+    timezone: 'America/Vancouver',
+  },
+  monterrey: {
+    id: 'monterrey',
+    fifaName: 'Monterrey Stadium',
+    stadiumName: 'Estadio BBVA',
+    city: 'Guadalupe, NL',
+    country: 'MEX',
+    capacity: 53500,
+    timezone: 'America/Monterrey',
+  },
+  guadalajara: {
+    id: 'guadalajara',
+    fifaName: 'Guadalajara Stadium',
+    stadiumName: 'Estadio Akron',
+    city: 'Zapopan, JAL',
+    country: 'MEX',
+    capacity: 48000,
+    timezone: 'America/Mexico_City',
+  },
+  toronto: {
+    id: 'toronto',
+    fifaName: 'Toronto Stadium',
+    stadiumName: 'BMO Field',
+    city: 'Toronto, ON',
+    country: 'CAN',
+    capacity: 45000,
+    timezone: 'America/Toronto',
+  },
+}
+
+/** All venues as a flat array, useful for iteration. */
+export const VENUE_LIST: Venue[] = Object.values(VENUES)

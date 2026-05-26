@@ -1,0 +1,13 @@
+/* ==========================================================================
+   TITULO DESIGN SYSTEM — ENTRY POINT
+   FIFA World Cup 2026 Simulator
+
+   Import order matters:
+   1. Tokens first (custom properties available to everything)
+   2. Typography (depends on token values)
+   3. Base (reset + globals, depends on both)
+   ========================================================================== */
+
+@import './tokens.css';
+@import './typography.css';
+@import './base.css';

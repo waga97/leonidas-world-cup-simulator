@@ -1,0 +1,91 @@
+/* ==========================================================================
+   TITULO TYPOGRAPHY
+   FIFA World Cup 2026 Simulator
+
+   Type is the primary visual element — not decoration, not afterthought.
+   Bebas Neue commands the screen. Space Mono reads the data.
+   Instrument Sans handles everything else.
+   ========================================================================== */
+
+
+/* -----------------------------------------------------------------------
+   TYPE SCALE
+   Each step serves a purpose. Hero is for the moments that matter.
+   ----------------------------------------------------------------------- */
+
+.text-xs   { font-size: var(--text-xs); }
+.text-sm   { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg   { font-size: var(--text-lg); }
+.text-xl   { font-size: var(--text-xl); }
+.text-2xl  { font-size: var(--text-2xl); }
+.text-3xl  { font-size: var(--text-3xl); }
+
+.text-hero {
+  font-size: var(--text-hero);
+  font-family: var(--font-display);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+
+/* -----------------------------------------------------------------------
+   FONT FAMILIES
+   ----------------------------------------------------------------------- */
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+.font-body    { font-family: var(--font-body); }
+
+
+/* -----------------------------------------------------------------------
+   FONT WEIGHT
+   ----------------------------------------------------------------------- */
+
+.font-regular  { font-weight: 400; }
+.font-medium   { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold     { font-weight: 700; }
+
+
+/* -----------------------------------------------------------------------
+   LETTER SPACING
+   Tight for large display type. Wide for small labels.
+   Ultra for those all-caps scoreboard moments.
+   ----------------------------------------------------------------------- */
+
+.tracking-tight  { letter-spacing: -0.02em; }
+.tracking-normal { letter-spacing: 0; }
+.tracking-wide   { letter-spacing: 0.08em; }
+.tracking-ultra  { letter-spacing: 0.25em; }
+
+
+/* -----------------------------------------------------------------------
+   TEXT TRANSFORM
+   ----------------------------------------------------------------------- */
+
+.uppercase { text-transform: uppercase; }
+
+
+/* -----------------------------------------------------------------------
+   LINE HEIGHT
+   None (0.82) is for tightly stacked display type — Bebas Neue
+   sitting flush against itself, like a film title card.
+   ----------------------------------------------------------------------- */
+
+.leading-none    { line-height: 0.82; }
+.leading-tight   { line-height: 1.0; }
+.leading-normal  { line-height: 1.5; }
+.leading-relaxed { line-height: 1.7; }
+
+
+/* -----------------------------------------------------------------------
+   NUMERIC TYPESETTING
+   Tabular figures for scoreboards, standings, and statistics.
+   Numbers must align in columns — no proportional widths.
+   ----------------------------------------------------------------------- */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

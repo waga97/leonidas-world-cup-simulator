@@ -1,0 +1,271 @@
+/* ==========================================================================
+   TITULO BASE STYLES
+   FIFA World Cup 2026 Simulator
+
+   Global reset, document defaults, scrollbars, selection,
+   focus states, and keyframe animations.
+
+   The void is the canvas. Everything emerges from black.
+   ========================================================================== */
+
+
+/* -----------------------------------------------------------------------
+   RESET
+   Strip browser opinions. Start from zero.
+   ----------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+
+/* -----------------------------------------------------------------------
+   DOCUMENT
+   Black void. Antialiased white type. No horizontal overflow.
+   ----------------------------------------------------------------------- */
+
+html {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  overflow-x: hidden;
+}
+
+
+/* -----------------------------------------------------------------------
+   LINKS
+   Invisible until needed. Color shift on hover.
+   ----------------------------------------------------------------------- */
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+
+/* -----------------------------------------------------------------------
+   SCROLLBAR
+   Thin, dark track. Vermillion thumb — the only color that moves.
+   ----------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vermillion);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vermillion);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vermillion) var(--surface);
+}
+
+
+/* -----------------------------------------------------------------------
+   SELECTION
+   Vermillion highlight. White text. Unmistakable.
+   ----------------------------------------------------------------------- */
+
+::selection {
+  background-color: var(--vermillion);
+  color: var(--white);
+}
+
+::-moz-selection {
+  background-color: var(--vermillion);
+  color: var(--white);
+}
+
+
+/* -----------------------------------------------------------------------
+   FOCUS
+   Visible focus ring for keyboard navigation.
+   Vermillion outline, offset from the element.
+   ----------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   Cinematic entrances. Title-sequence timing.
+   Everything reveals — nothing just "appears."
+   ========================================================================== */
+
+
+/* -----------------------------------------------------------------------
+   FADE SLIDE UP
+   Content rising into frame. The bread and butter entrance.
+   ----------------------------------------------------------------------- */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* -----------------------------------------------------------------------
+   FADE IN
+   Simple opacity reveal. For elements that don't need movement.
+   ----------------------------------------------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* -----------------------------------------------------------------------
+   LINE EXTEND (HORIZONTAL)
+   A line drawing itself across the screen.
+   Saul Bass used this constantly — the horizontal reveal.
+   ----------------------------------------------------------------------- */
+
+@keyframes lineExtend {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+
+/* -----------------------------------------------------------------------
+   LINE EXTEND (VERTICAL)
+   Same energy, vertical axis. For sidebar dividers, pitch lines.
+   ----------------------------------------------------------------------- */
+
+@keyframes lineExtendY {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+
+/* -----------------------------------------------------------------------
+   CIRCLE EXPAND
+   A circle blooming from nothing. Centre-circle kick-off energy.
+   ----------------------------------------------------------------------- */
+
+@keyframes circleExpand {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* -----------------------------------------------------------------------
+   WIPE IN
+   Horizontal wipe reveal using clip-path.
+   Like a curtain pulling back — pure cinema.
+   ----------------------------------------------------------------------- */
+
+@keyframes wipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+
+/* -----------------------------------------------------------------------
+   FLICKER IN
+   Projector-flicker entrance. Film grain energy.
+   The element stutters into existence like a failing bulb
+   catching hold.
+   ----------------------------------------------------------------------- */
+
+@keyframes flickerIn {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.8; }
+  12%  { opacity: 0.2; }
+  20%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+
+/* -----------------------------------------------------------------------
+   COUNT UP
+   Numbers sliding up into position from below.
+   Scoreboard reveal — digits rolling into place.
+   ----------------------------------------------------------------------- */
+
+@keyframes countUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

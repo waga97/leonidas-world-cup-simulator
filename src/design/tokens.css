@@ -1,0 +1,113 @@
+/* ==========================================================================
+   TITULO DESIGN TOKENS
+   FIFA World Cup 2026 Simulator
+
+   Cinematic title-sequence aesthetic. Black canvas, vermillion fire.
+   Every value here is a deliberate choice — no filler, no bloat.
+   ========================================================================== */
+
+:root {
+
+  /* -----------------------------------------------------------------------
+     PALETTE
+     Core: black void + vermillion accent, inspired by Saul Bass
+     title sequences — high contrast, absolute clarity.
+     ----------------------------------------------------------------------- */
+
+  --bg:               #000000;
+  --surface:          #0A0A0A;
+  --surface-elevated: #111111;
+  --surface-hover:    #1A1A1A;
+
+  --vermillion:       #FF3C00;
+  --vermillion-dim:   rgba(255, 60, 0, 0.2);
+  --vermillion-ghost: rgba(255, 60, 0, 0.08);
+
+  --white:            #FFFFFF;
+  --white-dim:        rgba(255, 255, 255, 0.35);
+  --white-ghost:      rgba(255, 255, 255, 0.1);
+
+  /* -----------------------------------------------------------------------
+     SEMANTIC: MATCH OUTCOMES
+     Win/draw/loss follow traffic-light convention.
+     Qualification state uses brand vermillion.
+     ----------------------------------------------------------------------- */
+
+  --win:              #00C853;
+  --draw:             #FFB300;
+  --loss:             #FF1744;
+  --qualified:        #FF3C00;
+  --eliminated:       rgba(255, 255, 255, 0.15);
+
+  /* -----------------------------------------------------------------------
+     SPACING
+     4px base grid. Multiples only.
+     ----------------------------------------------------------------------- */
+
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* -----------------------------------------------------------------------
+     BORDER RADIUS
+     Minimal. This is not a friendly UI — it's a title sequence.
+     ----------------------------------------------------------------------- */
+
+  --radius-none: 0;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+
+  /* -----------------------------------------------------------------------
+     TYPOGRAPHY: FAMILIES
+     Display: Bebas Neue — condensed, commanding, pure cinema.
+     Mono: Space Mono — data readout, scoreboards, stats.
+     Body: Instrument Sans — clean reading at small sizes.
+     ----------------------------------------------------------------------- */
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'Instrument Sans', sans-serif;
+
+  /* -----------------------------------------------------------------------
+     TYPOGRAPHY: SCALE
+     Deliberate steps. Hero size is fluid for impact.
+     ----------------------------------------------------------------------- */
+
+  --text-xs:   10px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-lg:   16px;
+  --text-xl:   20px;
+  --text-2xl:  28px;
+  --text-3xl:  40px;
+  --text-hero: clamp(48px, 12vw, 160px);
+
+  /* -----------------------------------------------------------------------
+     MOTION
+     Ease-out for entrances. Snap for interactions.
+     Durations are restrained — cinema, not cartoon.
+     ----------------------------------------------------------------------- */
+
+  --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap:       cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:   150ms;
+  --duration-normal: 300ms;
+  --duration-slow:   600ms;
+
+  /* -----------------------------------------------------------------------
+     Z-INDEX
+     Four layers. If you need more, rethink the layout.
+     ----------------------------------------------------------------------- */
+
+  --z-base:    1;
+  --z-sticky:  100;
+  --z-overlay: 500;
+  --z-modal:   1000;
+}
